@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>Memory Masters PRO | Juego de Memoria</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="app-container">
+        <header class="game-header">
+            <h1>🧠 MEMORY MASTERS</h1>
+            <div class="header-controls">
+                <button id="themeToggle" class="icon-btn">🌙</button>
+                <button id="infoBtn" class="icon-btn">ℹ️</button>
+            </div>
+        </header>
+
+        <div class="difficulty-selector">
+            <button class="difficulty-btn active" data-difficulty="easy">🍃 Fácil (4x3)</button>
+            <button class="difficulty-btn" data-difficulty="medium">⚡ Medio (4x4)</button>
+            <button class="difficulty-btn" data-difficulty="hard">🔥 Difícil (6x4)</button>
+        </div>
+
+        <div class="game-stats">
+            <div class="stat-card">
+                <span class="stat-label">Movimientos</span>
+                <span class="stat-value" id="moves">0</span>
+            </div>
+            <div class="stat-card">
+                <span class="stat-label">Tiempo</span>
+                <span class="stat-value" id="timer">00:00</span>
+            </div>
+            <div class="stat-card">
+                <span class="stat-label">Parejas</span>
+                <span class="stat-value" id="pairs">0</span>
+                <span class="stat-sub" id="totalPairs">/0</span>
+            </div>
+            <div class="stat-card">
+                <span class="stat-label">Puntaje</span>
+                <span class="stat-value" id="score">0</span>
+            </div>
+        </div>
+
+        <div class="game-board" id="gameBoard">
+            <!-- El tablero se genera dinámicamente -->
+        </div>
+
+        <div class="game-actions">
+            <button id="newGameBtn" class="btn-primary">🔄 Nuevo Juego</button>
+            <button id="shuffleBtn" class="btn-secondary">🎲 Barajar</button>
+        </div>
+
+        <div class="records-section">
+            <h3>🏆 Mejores Marcas</h3>
+            <div class="records-grid" id="recordsGrid">
+                <div class="record-item">Fácil: --</div>
+                <div class="record-item">Medio: --</div>
+                <div class="record-item">Difícil: --</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal de victoria -->
+    <div id="victoryModal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal">&times;</span>
+            <div class="trophy-icon">🏆</div>
+            <h2>¡VICTORIA!</h2>
+            <p>Completaste el juego en <strong id="finalMoves">0</strong> movimientos</p>
+            <p>Tiempo: <strong id="finalTime">00:00</strong></p>
+            <p>Puntaje: <strong id="finalScore">0</strong></p>
+            <div id="newRecordMsg" class="new-record">🎉 ¡NUEVO RÉCORD! 🎉</div>
+            <button id="playAgainBtn" class="btn-primary">Jugar de nuevo</button>
+        </div>
+    </div>
+
+    <!-- Modal de información -->
+    <div id="infoModal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal">&times;</span>
+            <h2>📖 Cómo Jugar</h2>
+            <p>🔹 Encuentra todos los pares de cartas iguales</p>
+            <p>🔹 Cada pareja suma 100 puntos</p>
+            <p>🔹 Los movimientos extra restan puntos</p>
+            <p>🔹 Completa el juego en el menor tiempo posible</p>
+            <p>🔹 Puntaje final = (1000 / movimientos) * parejas</p>
+            <br>
+            <h3>🎯 Consejos</h3>
+            <p>💡 Memoriza las posiciones de las cartas</p>
+            <p>💡 Comienza por las esquinas</p>
+            <p>💡 Usa el botón de barajar si te atascas</p>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
